@@ -1,36 +1,56 @@
 
 <!-- README.md is generated from README.Rmd. Please only edit this (.Rmd) file! -->
-<!-- Used status badges: -->
 
-[![CRAN\_status](https://www.r-pkg.org/badges/version/riskyr)](https://CRAN.R-project.org/package=riskyr)
-[![Build\_status](https://travis-ci.org/hneth/riskyr.svg?branch=master)](https://travis-ci.org/hneth/riskyr/)
-[![Downloads](https://cranlogs.r-pkg.org/badges/riskyr?color=brightgreen)](https://www.r-pkg.org:443/pkg/riskyr)
+<!-- Devel badges start: -->
+
+<!-- [![CRAN status](https://www.r-pkg.org/badges/version/riskyr)](https://CRAN.R-project.org/package=riskyr)  -->
+
+<!-- [![Downloads/month](https://cranlogs.r-pkg.org/badges/riskyr?color="00a9e0")](https://www.r-pkg.org:443/pkg/riskyr)  -->
+
+<!-- [![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/riskyr?color=blue)](https://www.r-pkg.org/pkg/riskyr)  -->
+
+<!-- [![R-CMD-check](https://github.com/hneth/riskyr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/hneth/riskyr/actions/workflows/R-CMD-check.yaml) -->
+
+<!-- Devel badges end. -->
+
+<!-- Release badges start: -->
+
+[![CRAN
+status](https://www.r-pkg.org/badges/version/riskyr)](https://CRAN.R-project.org/package=riskyr)
+[![Total
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/riskyr?color=%2200a9e0%22)](https://www.r-pkg.org/pkg/riskyr)
+<!-- Release badges end. -->
 
 <!-- Possible status badges: 
-
-[![CRAN_status](https://www.r-pkg.org/badges/version/riskyr)](https://CRAN.R-project.org/package=riskyr) 
+[![CRAN status](https://www.r-pkg.org/badges/version/riskyr)](https://CRAN.R-project.org/package=riskyr) 
+[![R-CMD-check](https://github.com/hneth/riskyr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/hneth/riskyr/actions/workflows/R-CMD-check.yaml)
 [![Build_status](https://travis-ci.org/hneth/riskyr.svg?branch=master)](https://travis-ci.org/hneth/riskyr/) 
-[![Downloads](https://cranlogs.r-pkg.org/badges/riskyr?color=brightgreen)](https://www.r-pkg.org:443/pkg/riskyr) 
+[![Downloads/month](https://cranlogs.r-pkg.org/badges/riskyr?color=brightgreen)](https://www.r-pkg.org:443/pkg/riskyr) 
+[![Total downloads](https://cranlogs.r-pkg.org/badges/grand-total/riskyr?color="e0607e")](https://www.r-pkg.org/pkg/riskyr)
 [![Rdoc](https://www.rdocumentation.org/badges/version/riskyr)](https://www.rdocumentation.org/packages/riskyr/) 
-
 -->
-<!-- riskyr logo: -->
-
-# riskyr <img src = "./inst/pix/logo.png" align = "right" alt = "riskyr" width = "160" />
 
 <!-- riskyr logo: -->
+
+# riskyr 0.5.0 <img src = "./inst/pix/logo.png" align = "right" alt = "riskyr" width = "160" />
+
+<!-- riskyr logo: -->
+
 <!-- 
 <a href = "https://github.com/hneth/riskyr/">
 <img alt = "riskyr logo" title = "riskyr" src = "./inst/pix/riskyr_cube.png" width = "180px" align = "right" style = "float:right; border:20; width:180px;"/>
 </a> 
 -->
+
 <!-- <img src = "./inst/pix/riskyr_cube_s.png" alt = "riskyr" align = "right" style = "float: right; border:20;"/> -->
+
 <!-- ![riskyr](./inst/pix/riskyr_cube_s.png) -->
+
 <!-- knitr::include_graphics("./inst/pix/riskyr_cube_s.png") -->
 
 ### A toolbox for rendering risk literacy more transparent
 
-<!-- Current package Description (updated on 2021-03-19): -->
+<!-- Current package Description (updated on 2025-09-13): -->
 
 Risk-related information — like the prevalence of conditions, the
 sensitivity and specificity of diagnostic tests, or the effectiveness of
@@ -40,12 +60,13 @@ representations, **riskyr** computes, translates, and visualizes
 risk-related information in a variety of ways. Adopting multiple
 complementary perspectives provides insights into the interplay between
 key parameters and renders teaching and training programs on risk
-literacy more transparent.
+literacy more transparent (see [Neth et al.,
+2021](https://doi.org/10.3389/fpsyg.2020.567817), for details).
 
 ## Motivation
 
 > Solving a problem simply means representing it <br> so as to make the
-> solution transparent. (H.A. Simon)[1]
+> solution transparent. (H.A. Simon)[^1]
 
 <!-- Risk perception as representational effects: -->
 
@@ -53,18 +74,21 @@ The goals of **riskyr** are less of a *computational* and more of a
 *representational* nature: We express risk-related information in
 multiple formats, facilitate the translation between them, and provide a
 variety of attractive visualizations that emphasize different aspects of
-risk-related scenarios. Whereas people find it difficult to understand
-and compute information expressed in terms of probabilities, the same
-information is easier to understand and compute when expressed in terms
-of frequencies (e.g., Gigerenzer, 2002, 2014; Gigerenzer & Hoffrage,
-1995). But rather than just expressing probabilities in terms of
-frequencies, **riskyr** allows translating between formats and
-illustrates the relationships between different representations in a
-variety of ways. Switching between and interacting with different
-representations fosters transparency and boosts human understanding of
-risk-related information.[2]
+risk-related scenarios (see [Neth et al.,
+2021](https://doi.org/10.3389/fpsyg.2020.567817), for theoretical
+details). Whereas people find it difficult to understand and compute
+information expressed in terms of probabilities, the same information is
+easier to understand and compute when expressed in terms of frequencies
+(e.g., Gigerenzer, 2002, 2014; Gigerenzer & Hoffrage, 1995). But rather
+than just expressing probabilities in terms of frequencies, **riskyr**
+allows translating between formats and illustrates the relationships
+between different representations in a variety of ways. Switching
+between and interacting with different representations fosters
+transparency and boosts human understanding of risk-related
+information.[^2]
 
 <!-- Defining "risk" (in footnote): -->
+
 <!-- On "riskyr": -->
 
 The basic assumptions and aspirations driving the current development of
@@ -119,14 +143,13 @@ devtools::install_github('hneth/riskyr')
 
 ### Available resources
 
--   An **interactive online version** is available at
-    <https://riskyr.org/>.
+- An **interactive online version** is available at
+  <https://riskyr.org/>.
 
--   The **package documentation** is available online:
+- The **package documentation** is available online:
 
-    -   current release version: <https://hneth.github.io/riskyr/>
-    -   current development version:
-        <https://hneth.github.io/riskyr/dev/>
+  - current release version: <https://hneth.github.io/riskyr/>
+  - current development version: <https://hneth.github.io/riskyr/dev/>
 
 ## Quick start guide
 
@@ -134,7 +157,7 @@ devtools::install_github('hneth/riskyr')
 
 ### Defining a scenario
 
-**riskyr** is designed to address problems like the following:[3]
+**riskyr** is designed to address problems like the following:[^3]
 
 <!-- Example: -->
 
@@ -172,9 +195,8 @@ three essential probabilities:
 2.  The device’s or diagnostic decision’s *sensitivity* is 80%:
     `sens = .80`.  
 3.  The device’s or diagnostic decision’s *false alarm rate* is 5%:
-    `fart = .05`, implying a *specificity* of (100%
-    ![-](https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D&space;%5Cbg_white&space;- "-")
-    5%) = 95%: `spec = .95`.
+    `fart = .05`, implying a *specificity* of (100% $-$ 5%) = 95%:
+    `spec = .95`.
 
 #### Understanding the questions asked
 
@@ -183,17 +205,17 @@ being asked — and in realizing that their answers are *not* simply the
 decision’s sensitivity or specificity values. Instead, we are asked to
 provide two *conditional* probabilities:
 
--   The conditional probability of suffering from the condition given a
-    positive test result, <br>aka. the *positive predictive value*
-    (`PPV`).
--   The conditional probability of being free of the condition given a
-    negative test result, <br>aka. the *negative predictive value*
-    (`NPV`).
+- The conditional probability of suffering from the condition given a
+  positive test result, <br>aka. the *positive predictive value*
+  (`PPV`).
+- The conditional probability of being free of the condition given a
+  negative test result, <br>aka. the *negative predictive value*
+  (`NPV`).
 
 #### Translating into frequencies
 
 One of the best tricks in risk literacy education is to translate
-probabilistic information into frequencies.[4] To do this, we imagine a
+probabilistic information into frequencies.[^4] To do this, we imagine a
 representative sample of `N = 1000` individuals. Rather than asking
 about the probabilities for Mr. and Ms. Smith, we could re-frame the
 questions as:
@@ -246,11 +268,11 @@ The summary distinguishes between probabilities, frequencies, and
 accuracy information. In `Probabilities` we find the answer to both of
 our questions that take into account all the information provided above:
 
--   The conditional probability that Mr. Smith actually suffers from
-    hustosis given his positive test result is 40% (as `PPV = 0.400`).
+- The conditional probability that Mr. Smith actually suffers from
+  hustosis given his positive test result is 40% (as `PPV = 0.400`).
 
--   The conditional probability that Ms. Smith is actually free of
-    hustosis given her negative test result is 99.1% (as `NPV = 0.991`).
+- The conditional probability that Ms. Smith is actually free of
+  hustosis given her negative test result is 99.1% (as `NPV = 0.991`).
 
 If find these answers surprising, you are an ideal candidate for
 additional insights into the realm of risk literacy. A key component of
@@ -303,7 +325,10 @@ plot(hustosis)  # default plot
 # plot(hustosis, type = "prism", by = "cddc", area = "no", f_lbl = "num", p_lbl = "mix")
 ```
 
-![Prism plot](inst/pix/README-ex1-prism-1.png)
+<figure>
+<img src="inst/pix/README-ex1-prism-1.png" alt="Prism plot" />
+<figcaption aria-hidden="true">Prism plot</figcaption>
+</figure>
 
 #### Tree diagram
 
@@ -323,22 +348,24 @@ For instance, the following command plots a frequency tree by decisions:
 plot(hustosis, by = "dc")  # plot a tree diagram (by decision)
 ```
 
-![Tree diagram](inst/pix/README-ex1-tree-1.png)
+<figure>
+<img src="inst/pix/README-ex1-tree-1.png" alt="Tree diagram" />
+<figcaption aria-hidden="true">Tree diagram</figcaption>
+</figure>
 
 This particular tree splits the population of `N = 1000` individuals
 into two subgroups *by decision* (`by = "dc"`) and contains the answer
 to the second (frequency) version of our questions:
 
--   The proportion of individuals with a positive test result who
-    actually suffer from hustosis is the frequency of “true positive”
-    cases (shown in darker green) divided by “decision positive” cases
-    (shown in purple): `32/80 = .400` (corresponding to our value of
-    `PPV` above).  
--   The proportion of individuals with a negative test result who are
-    actually free from hustosis is the frequency of “true negative”
-    cases (shown in lighter green) divided by “decision negative” cases
-    (shown in blue): `912/920 = .991` (corresponding to our value of
-    `NPV` above, except for minimal differences due to rounding).
+- The proportion of individuals with a positive test result who actually
+  suffer from hustosis is the frequency of “true positive” cases (shown
+  in darker green) divided by “decision positive” cases (shown in
+  purple): `32/80 = .400` (corresponding to our value of `PPV` above).  
+- The proportion of individuals with a negative test result who are
+  actually free from hustosis is the frequency of “true negative” cases
+  (shown in lighter green) divided by “decision negative” cases (shown
+  in blue): `912/920 = .991` (corresponding to our value of `NPV` above,
+  except for minimal differences due to rounding).
 
 Of course, the frequencies of these ratios were already contained in the
 `hustosis` summary above. But the representation in the form of a tree
@@ -361,7 +388,10 @@ plot(hustosis, type = "fnet", by = "cddc",
      f_lbl = "namnum")  # plot frequency net
 ```
 
-![Frequency net](inst/pix/README-ex1-fnet-1.png)
+<figure>
+<img src="inst/pix/README-ex1-fnet-1.png" alt="Frequency net" />
+<figcaption aria-hidden="true">Frequency net</figcaption>
+</figure>
 
 See the `plot_fnet()` function for options and details.
 
@@ -374,7 +404,10 @@ individuals in our population:
 plot(hustosis, type = "icons")   # plot an icon array 
 ```
 
-![Icon array](inst/pix/README-ex1-icons-1.png)
+<figure>
+<img src="inst/pix/README-ex1-icons-1.png" alt="Icon array" />
+<figcaption aria-hidden="true">Icon array</figcaption>
+</figure>
 
 While this particular icon array is highly regular (as both the icons
 and classification types are ordered), **riskyr** provides many
@@ -393,7 +426,10 @@ size of rectangles (see `?plot_area` for details and examples):
 plot(hustosis, type = "area")  # plot an area/mosaic plot (by = "cddc")
 ```
 
-![Area/mosaic plot](inst/pix/README-ex1-area-1.png)
+<figure>
+<img src="inst/pix/README-ex1-area-1.png" alt="Area/mosaic plot" />
+<figcaption aria-hidden="true">Area/mosaic plot</figcaption>
+</figure>
 
 #### Table plot
 
@@ -406,7 +442,10 @@ examples):
 plot(hustosis, type = "table")  # plot 2x2 confusion table (by = "cddc") 
 ```
 
-![Table plot](inst/pix/README-ex1-tab-1.png)
+<figure>
+<img src="inst/pix/README-ex1-tab-1.png" alt="Table plot" />
+<figcaption aria-hidden="true">Table plot</figcaption>
+</figure>
 
 #### Bar plot
 
@@ -417,7 +456,10 @@ bars (see `?plot_bar` for details and examples):
 plot(hustosis, type = "bar", f_lbl = "abb")  # plot bar chart (by "all" perspectives): 
 ```
 
-![Bar plot](inst/pix/README-ex1-bar-1.png)
+<figure>
+<img src="inst/pix/README-ex1-bar-1.png" alt="Bar plot" />
+<figcaption aria-hidden="true">Bar plot</figcaption>
+</figure>
 
 #### Curves
 
@@ -430,7 +472,10 @@ function of another (e.g., the condition’s prevalence `prev`, see
 plot(hustosis, type = "curve", uc = .05)   # plot probability curves (by prevalence):
 ```
 
-![Probability curves](inst/pix/README-ex1-curve-1.png)
+<figure>
+<img src="inst/pix/README-ex1-curve-1.png" alt="Probability curves" />
+<figcaption aria-hidden="true">Probability curves</figcaption>
+</figure>
 
 #### Planes
 
@@ -444,7 +489,10 @@ details and examples):
 plot(hustosis, type = "plane")  # plot probability plane (by sens x spec):
 ```
 
-![Probability plane](inst/pix/README-ex1-plane-1.png)
+<figure>
+<img src="inst/pix/README-ex1-plane-1.png" alt="Probability plane" />
+<figcaption aria-hidden="true">Probability plane</figcaption>
+</figure>
 
 The L-shape of this plane reveals a real problem with our current test:
 Given a prevalence of 4% for hustosis in our target population, the
@@ -455,26 +503,22 @@ current specificity value of 95% (`spec = .95`) may sound pretty good,
 it is still not high enough to yield a `PPV` beyond 40%.
 
 <!--
-
-#### Plots currently under development
-
-The current development version of **riskyr** (version 0.1.0.930+) replaces some of the above plots with a set of more powerful and more integrated functions. To use them and preview their effects, install the development version and explore the following commands:
-
-
-```r
+&#10;#### Plots currently under development
+&#10;The current development version of **riskyr** (version 0.1.0.930+) replaces some of the above plots with a set of more powerful and more integrated functions. To use them and preview their effects, install the development version and explore the following commands:
+&#10;
+``` r
 ## Install current development version: 
 # install.packages("devtools")
 devtools::install_github("hneth/riskyr")
-
-## Preview latest functions (riskyr > v0.0.1.930):
+&#10;## Preview latest functions (riskyr > v0.0.1.930):
 plot(hustosis, type = "prism", by = "cddc")  
 plot(hustosis, type = "tree",  by = "ac") 
 plot(hustosis, type = "area",  by = "cddc")
 plot(hustosis, type = "tab",   by = "cddc")
 plot(hustosis, type = "bar",   dir = 2)
 ```
+&#10;-->
 
--->
 <!-- 2: Loading and using pre-defined scenarios -->
 
 ### Using existing scenarios
@@ -529,7 +573,12 @@ plot(s10, type = "tree", by = "cd", area = "sq",  # tree/prism plot with scaled 
      f_lbl = "def", f_lbl_sep = ":\n")            # custom frequency labels 
 ```
 
-![Prism/tree plot (with scaled squares)](inst/pix/README-ex2-tree-1.png)
+<figure>
+<img src="inst/pix/README-ex2-tree-1.png"
+alt="Prism/tree plot (with scaled squares)" />
+<figcaption aria-hidden="true">Prism/tree plot (with scaled
+squares)</figcaption>
+</figure>
 
 The prism plot (or network diagram) combines 2 tree diagrams to
 simultaneously provide two perspectives on a population (see Wassner et
@@ -545,8 +594,12 @@ plot(s10, type = "prism", by = "acdc", area = "hr",  # prism plot with horizonta
      p_lbl = "num")                                  # numeric probability labels
 ```
 
-![Prism plot (with scaled horizontal
-rectangles)](inst/pix/README-ex2-prism-hr-1.png)
+<figure>
+<img src="inst/pix/README-ex2-prism-hr-1.png"
+alt="Prism plot (with scaled horizontal rectangles)" />
+<figcaption aria-hidden="true">Prism plot (with scaled horizontal
+rectangles)</figcaption>
+</figure>
 
 #### Frequency net
 
@@ -563,8 +616,12 @@ plot(s10, type = "fnet", by = "cdac",  # frequency net (by condition and accurac
      f_lbl = "namnum", p_lbl = "num", col_pal = pal_rgb) # custom labels and colors 
 ```
 
-![Frequency net (with custom perspective and
-options)](inst/pix/README-ex2-fnet-1.png)
+<figure>
+<img src="inst/pix/README-ex2-fnet-1.png"
+alt="Frequency net (with custom perspective and options)" />
+<figcaption aria-hidden="true">Frequency net (with custom perspective
+and options)</figcaption>
+</figure>
 
 #### Icon array
 
@@ -624,70 +681,71 @@ vignettes and obtaining additional information.
 ## About
 
 <!-- uni.kn logo and link to SPDS: -->
+
 <!-- ![](./inst/pix/uniKn_logo.png) -->
 
-<a href="https://www.spds.uni-konstanz.de/">
+<a href="https://spds.uni-konstanz.de/">
 <img src = "./inst/pix/uniKn_logo.png" alt = "spds.uni.kn" align = "right" width = "300" style = "width: 300px; float: right; border:20;"/>
 <!-- <img src = "./inst/pix/uniKn_logo_s.png" alt = "spds.uni.kn" style = "float: right; border:20;"/> -->
 </a>
 
 **riskyr** originated out of a series of lectures and workshops on risk
 literacy.  
-The current version (0.4.0, as of Aug. 15, 2022) is under active
+The current version (0.5.0, as of Sep 15, 2025) is under active
 development. Its primary designers are [Hansjörg
-Neth](https://www.spds.uni-konstanz.de/hans-neth), [Felix
-Gaisbauer](https://www.spds.uni-konstanz.de/people), [Nico
-Gradwohl](https://www.spds.uni-konstanz.de/people), and [Wolfgang
-Gaissmaier](https://www.spds.uni-konstanz.de/people), who are
-researchers at the department of [Social Psychology and Decision
-Sciences](https://www.spds.uni-konstanz.de/) at the [University of
+Neth](https://spds.uni-konstanz.de/hans-neth), [Felix
+Gaisbauer](https://spds.uni-konstanz.de/people), [Nico
+Gradwohl](https://spds.uni-konstanz.de/people), and [Wolfgang
+Gaissmaier](https://spds.uni-konstanz.de/people), who are researchers at
+the department of [Social Psychology and Decision
+Sciences](https://spds.uni-konstanz.de/) at the [University of
 Konstanz](https://www.uni-konstanz.de/en/), Germany.
 
 The **riskyr** package is open source software written in
 [R](https://www.r-project.org/) and released under the [GPL
-2](https://tldrlegal.com/license/gnu-general-public-license-v2) \| [GPL
+2](https://www.tldrlegal.com/license/gnu-general-public-license-v2) \|
+[GPL
 3](https://tldrlegal.com/license/gnu-general-public-license-v3-(gpl-3))
 licenses.
 
 The theoretical background of **riskyr** is illuminated further in the
 following article:
 
--   Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., & Gaissmaier, W.
-    (2021). Perspectives on the 2x2 matrix: Solving semantically
-    distinct problems based on a shared structure of binary
-    contingencies. *Frontiers in Psychology: Cognition*, *11*, 567817.
-    doi:
-    [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817)
+- Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., & Gaissmaier, W.
+  (2021). Perspectives on the 2x2 matrix: Solving semantically distinct
+  problems based on a shared structure of binary contingencies.
+  *Frontiers in Psychology: Cognition*, *11*, 567817. doi:
+  [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817)
 
 ### Resources
 
 The following resources and versions are currently available:
 
-| Type:                            | Version:                                                     | URL:                                        |
-|:---------------------------------|:-------------------------------------------------------------|:--------------------------------------------|
-| A. **riskyr** (R package):       | [Release version](https://CRAN.R-project.org/package=riskyr) | <https://CRAN.R-project.org/package=riskyr> |
-|                                  | [Development version](https://github.com/hneth/riskyr/)      | <https://github.com/hneth/riskyr/>          |
-| B. **riskyrApp** (R Shiny code): | [Online version](https://riskyr.org/)                        | <https://riskyr.org/>                       |
-|                                  | [Development version](https://github.com/hneth/riskyrApp/)   | <https://github.com/hneth/riskyrApp/>       |
-| C. Online documentation:         | [Release version](https://hneth.github.io/riskyr/)           | <https://hneth.github.io/riskyr/>           |
-|                                  | [Development version](https://hneth.github.io/riskyr/dev/)   | <https://hneth.github.io/riskyr/dev/>       |
+| Type: | Version: | URL: |
+|:---|:---|:---|
+| A. **riskyr** (R package): | [Release version](https://CRAN.R-project.org/package=riskyr) | <https://CRAN.R-project.org/package=riskyr> |
+|   | [Development version](https://github.com/hneth/riskyr/) | <https://github.com/hneth/riskyr/> |
+| B. **riskyrApp** (R Shiny code): | [Online version](https://riskyr.org/) | <https://riskyr.org/> |
+|   | [Development version](https://github.com/hneth/riskyrApp/) | <https://github.com/hneth/riskyrApp/> |
+| C. Online documentation: | [Release version](https://hneth.github.io/riskyr/) | <https://hneth.github.io/riskyr/> |
+|   | [Development version](https://hneth.github.io/riskyr/dev/) | <https://hneth.github.io/riskyr/dev/> |
 
 ### Contact
 
 We appreciate your feedback, comments, or questions.
 
--   Please report any **riskyr**-related issues at
-    <https://github.com/hneth/riskyr/issues/>.
+- Please report any **riskyr**-related issues at
+  <https://github.com/hneth/riskyr/issues/>.
 
--   Contact us at <contact.riskyr@gmail.com> with any comments,
-    questions, or suggestions.
+- Contact us at <contact.riskyr@gmail.com> with any comments, questions,
+  or suggestions.
 
 ### Reference
 
 <!-- riskyr logo: -->
 
 <a href = "https://github.com/hneth/riskyr/">
-<img alt = "riskyr logo" title = "riskyr" src = "./inst/pix/riskyr_cube.png" width = "180px" align = "right" style = "float:right; border:20; width:180px;"/>
+<img alt = "riskyr logo" title = "riskyr" src = "./inst/pix/logo.png" width = "180px" align = "right" style = "float:right; border:20; width:180px;"/>
 </a>
 <!-- <img src = "./inst/pix/riskyr_cube_s.png" alt = "riskyr" align = "right" style = "float: right; border:20;"/> -->
 <!-- ![riskyr](./inst/pix/riskyr_cube_s.png) -->
@@ -695,157 +753,155 @@ We appreciate your feedback, comments, or questions.
 
 To cite **riskyr** in derivations and publications, please use:
 
--   Neth, H., Gaisbauer, F., Gradwohl, N., & Gaissmaier, W. (2022).  
-    riskyr: Rendering Risk Literacy more Transparent.  
-    Social Psychology and Decision Sciences, University of Konstanz,
-    Germany.  
-    Computer software (R package version 0.4.0, Aug. 15, 2022).  
-    Retrieved from <https://CRAN.R-project.org/package=riskyr>.
+- Neth, H., Gaisbauer, F., Gradwohl, N., & Gaissmaier, W. (2025).  
+  riskyr: Rendering Risk Literacy more Transparent.  
+  Social Psychology and Decision Sciences, University of Konstanz,
+  Germany.  
+  Computer software (R package version 0.5.0, Sep 15, 2025).  
+  Retrieved from <https://CRAN.R-project.org/package=riskyr>.
 
 A BibTeX entry for LaTeX users is:
 
     @Manual{riskyr,
       title = {riskyr: Rendering Risk Literacy more Transparent},
       author = {Hansjörg Neth and Felix Gaisbauer and Nico Gradwohl and Wolfgang Gaissmaier},
-      year = {2022},
+      year = {2025},
       organization = {Social Psychology and Decision Sciences, University of Konstanz},
       address = {Konstanz, Germany},
-      note = {R package (version 0.4.0, Aug. 15, 2022)},
+      note = {R package (version 0.5.0, Sep 15, 2025)},
       url = {https://CRAN.R-project.org/package=riskyr},
       }    
 
-Calling `citation("riskyr")` in the package also displays this
+Calling `citation("riskyr")` in the package also provides this
 information.
 
 ### References
 
--   Arkes, H. R., & Gaissmaier, W. (2012). Psychological research and
-    the prostate-cancer screening controversy. *Psychological Science*,
-    *23*, 547–553.
+- Arkes, H. R., & Gaissmaier, W. (2012). Psychological research and the
+  prostate-cancer screening controversy. *Psychological Science*, *23*,
+  547–553.
 
--   Binder, K., Krauss, S., and Wiesner, P. (2020). A new visualization
-    for probabilistic situations containing two binary events: The
-    frequency net. *Frontiers in Psychology*, *11*, 750. doi:
-    [10.3389/fpsyg.2020.00750](https://doi.org/10.3389/fpsyg.2020.00750)
+- Binder, K., Krauss, S., and Wiesner, P. (2020). A new visualization
+  for probabilistic situations containing two binary events: The
+  frequency net. *Frontiers in Psychology*, *11*, 750. doi:
+  [10.3389/fpsyg.2020.00750](https://doi.org/10.3389/fpsyg.2020.00750)
 
--   Garcia-Retamero, R., & Cokely, E. T. (2017). Designing visual aids
-    that promote risk literacy: A systematic review of health research
-    and evidence-based design heuristics. *Human Factors*, *59*,
-    582–627.
+- Garcia-Retamero, R., & Cokely, E. T. (2017). Designing visual aids
+  that promote risk literacy: A systematic review of health research and
+  evidence-based design heuristics. *Human Factors*, *59*, 582–627.
 
--   Gigerenzer, G. (2002). *Reckoning with risk: Learning to live with
-    uncertainty*. London, UK: Penguin.
+- Gigerenzer, G. (2002). *Reckoning with risk: Learning to live with
+  uncertainty*. London, UK: Penguin.
 
--   Gigerenzer, G. (2014). *Risk savvy: How to make good decisions*. New
-    York, NY: Penguin.
+- Gigerenzer, G. (2014). *Risk savvy: How to make good decisions*. New
+  York, NY: Penguin.
 
--   Gigerenzer, G., & Gaissmaier, W. (2011). Heuristic decision making.
-    *Annual Review of Psychology*, *62*, 451–482. ([Available
-    online](https://doi.org/10.1146/annurev-psych-120709-145346))
+- Gigerenzer, G., & Gaissmaier, W. (2011). Heuristic decision making.
+  *Annual Review of Psychology*, *62*, 451–482. ([Available
+  online](https://doi.org/10.1146/annurev-psych-120709-145346))
 
--   Gigerenzer, G., Gaissmaier, W., Kurz-Milcke, E., Schwartz, L., &
-    Woloshin, S. (2007). Helping doctors and patients make sense of
-    health statistics. *Psychological Science in the Public Interest*,
-    *8*, 53–96. ([Available
-    online](https://doi.org/10.1111/j.1539-6053.2008.00033.x))
+- Gigerenzer, G., Gaissmaier, W., Kurz-Milcke, E., Schwartz, L., &
+  Woloshin, S. (2007). Helping doctors and patients make sense of health
+  statistics. *Psychological Science in the Public Interest*, *8*,
+  53–96. ([Available
+  online](https://doi.org/10.1111/j.1539-6053.2008.00033.x))
 
--   Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian
-    reasoning without instruction: Frequency formats. *Psychological
-    Review*, *102*, 684–704.
+- Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian
+  reasoning without instruction: Frequency formats. *Psychological
+  Review*, *102*, 684–704.
 
--   Hoffrage, U., Gigerenzer, G., Krauss, S., & Martignon, L. (2002).
-    Representation facilitates reasoning: What natural frequencies are
-    and what they are not. *Cognition*, *84*, 343–352.
+- Hoffrage, U., Gigerenzer, G., Krauss, S., & Martignon, L. (2002).
+  Representation facilitates reasoning: What natural frequencies are and
+  what they are not. *Cognition*, *84*, 343–352.
 
--   Hoffrage, U., Krauss, S., Martignon, L., & Gigerenzer, G. (2015).
-    Natural frequencies improve Bayesian reasoning in simple and complex
-    inference tasks. *Frontiers in Psychology*, *6*, 1473. doi:
-    [10.3389/fpsyg.2015.01473](https://doi.org/10.3389/fpsyg.2015.01473)
-    ([Available online](https://doi.org/10.3389/fpsyg.2015.01473))
+- Hoffrage, U., Krauss, S., Martignon, L., & Gigerenzer, G. (2015).
+  Natural frequencies improve Bayesian reasoning in simple and complex
+  inference tasks. *Frontiers in Psychology*, *6*, 1473. doi:
+  [10.3389/fpsyg.2015.01473](https://doi.org/10.3389/fpsyg.2015.01473)
+  ([Available online](https://doi.org/10.3389/fpsyg.2015.01473))
 
--   Hoffrage, U., Lindsey, S., Hertwig, R., & Gigerenzer, G. (2000).
-    Communicating statistical information. *Science*, *290*, 2261–2262.
+- Hoffrage, U., Lindsey, S., Hertwig, R., & Gigerenzer, G. (2000).
+  Communicating statistical information. *Science*, *290*, 2261–2262.
 
--   Khan, A., Breslav, S., Glueck, M., & Hornbæk, K. (2015). Benefits of
-    visualization in the mammography problem. *International Journal of
-    Human-Computer Studies*, *83*, 94–113.
+- Khan, A., Breslav, S., Glueck, M., & Hornbæk, K. (2015). Benefits of
+  visualization in the mammography problem. *International Journal of
+  Human-Computer Studies*, *83*, 94–113.
 
--   Kurzenhäuser, S., & Hoffrage, U. (2002). Teaching Bayesian
-    reasoning: An evaluation of a classroom tutorial for medical
-    students. *Medical Teacher*, *24*, 516–521.
+- Kurzenhäuser, S., & Hoffrage, U. (2002). Teaching Bayesian reasoning:
+  An evaluation of a classroom tutorial for medical students. *Medical
+  Teacher*, *24*, 516–521.
 
--   Kurz-Milcke, E., Gigerenzer, G., & Martignon, L. (2008).
-    Transparency in risk communication. *Annals of the New York Academy
-    of Sciences*, *1128*, 18–28.
+- Kurz-Milcke, E., Gigerenzer, G., & Martignon, L. (2008). Transparency
+  in risk communication. *Annals of the New York Academy of Sciences*,
+  *1128*, 18–28.
 
--   Micallef, L., Dragicevic, P., & Fekete, J.-D. (2012). Assessing the
-    effect of visualizations on Bayesian reasoning through
-    crowd-sourcing. *IEEE Transactions on Visualization and Computer
-    Graphics*, *18*, 2536–2545.
+- Micallef, L., Dragicevic, P., & Fekete, J.-D. (2012). Assessing the
+  effect of visualizations on Bayesian reasoning through crowd-sourcing.
+  *IEEE Transactions on Visualization and Computer Graphics*, *18*,
+  2536–2545.
 
--   Neth, H., & Gigerenzer, G. (2015). Heuristics: Tools for an
-    uncertain world. In R. Scott & S. Kosslyn (Eds.), *Emerging trends
-    in the social and behavioral sciences*. New York, NY: Wiley Online
-    Library. doi:
-    [10.1002/9781118900772.etrds0394](https://doi.org/10.1002/9781118900772.etrds0394)
-    ([Available
-    online](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.726.1656&rep=rep1&type=pdf))
+- Neth, H., & Gigerenzer, G. (2015). Heuristics: Tools for an uncertain
+  world. In R. Scott & S. Kosslyn (Eds.), *Emerging trends in the social
+  and behavioral sciences*. New York, NY: Wiley Online Library. doi:
+  [10.1002/9781118900772.etrds0394](https://doi.org/10.1002/9781118900772.etrds0394)
+  ([Available
+  online](https://neth.de/wordpress/wp-content/uploads/2015/04/NethGigerenzer15_Heuristics_ToolsUncertainty_EmergingTrends0394.pdf))
 
--   Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., & Gaissmaier, W.
-    (2021). Perspectives on the 2x2 matrix: Solving semantically
-    distinct problems based on a shared structure of binary
-    contingencies. *Frontiers in Psychology*, *11*, 567817. doi:
-    [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817)
-    ([Available online](https://doi.org/10.3389/fpsyg.2020.567817))
+- Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., & Gaissmaier, W.
+  (2021). Perspectives on the 2x2 matrix: Solving semantically distinct
+  problems based on a shared structure of binary contingencies.
+  *Frontiers in Psychology*, *11*, 567817. doi:
+  [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817)
+  ([Available online](https://doi.org/10.3389/fpsyg.2020.567817))
 
--   Sedlmeier, P., & Gigerenzer, G. (2001). Teaching Bayesian reasoning
-    in less than two hours. *Journal of Experimental Psychology:
-    General*, *130*, 380–400.
+- Sedlmeier, P., & Gigerenzer, G. (2001). Teaching Bayesian reasoning in
+  less than two hours. *Journal of Experimental Psychology: General*,
+  *130*, 380–400.
 
--   Wassner, C., Martignon, L., & Biehler, R. (2004). Bayesianisches
-    Denken in der Schule. *Unterrichtswissenschaft*, *32*, 58–96.
+- Wassner, C., Martignon, L., & Biehler, R. (2004). Bayesianisches
+  Denken in der Schule. *Unterrichtswissenschaft*, *32*, 58–96.
 
 <!-- footer: -->
 
 ------------------------------------------------------------------------
 
-\[`README.Rmd` updated on 2022-08-14 by [hn](https://neth.de).\]
+\[`README.Rmd` updated on 2025-09-15 by [hn](https://neth.de).\]
 
 <!-- eof -->
 
-[1] Simon, H.A. (1996). *The Sciences of the Artificial* (3rd ed.). The
-MIT Press, Cambridge, MA. (p. 132).
+[^1]: Simon, H.A. (1996). *The Sciences of the Artificial* (3rd ed.).
+    The MIT Press, Cambridge, MA. (p. 132).
 
-[2] To clarify our notion of “risk” in this context, we need to
-distinguish it from its everyday usage as anything implying a chance of
-danger or harm.  
-In basic research on judgment and decision making and the more applied
-fields of risk perception and risk communication, the term *risk*
-typically refers to decisions or events for which the options and their
-consequences are known and probabilities for all possible outcomes can
-be provided.  
-For our present purposes, the notion of risk-related information refers
-to any scenario in which some events of interest are determined by
-probabilities. While it is important that quantitative (estimates of)
-probabilities are provided, their origin, reliability and validity is
-not questioned here. Thus, the probabilities provided can be based on
-clinical intuition, on recordings of extensive experience, or on
-statistical simulation models (e.g., repeatedly casting dice and
-counting the frequencies of outcomes).  
-This notion of *risk* is typically contrasted with the much wider notion
-of *uncertainty* in which options or probabilities are unknown or cannot
-be quantified. (See Gigerenzer and Gaissmaier, 2011, or Neth and
-Gigerenzer, 2015, on this conceptual distinction and corresponding
-decision strategies.)
+[^2]: To clarify our notion of “risk” in this context, we need to
+    distinguish it from its everyday usage as anything implying a chance
+    of danger or harm.  
+    In basic research on judgment and decision making and the more
+    applied fields of risk perception and risk communication, the term
+    *risk* typically refers to decisions or events for which the options
+    and their consequences are known and probabilities for all possible
+    outcomes can be provided.  
+    For our present purposes, the notion of risk-related information
+    refers to any scenario in which some events of interest are
+    determined by probabilities. While it is important that quantitative
+    (estimates of) probabilities are provided, their origin, reliability
+    and validity is not questioned here. Thus, the probabilities
+    provided can be based on clinical intuition, on recordings of
+    extensive experience, or on statistical simulation models (e.g.,
+    repeatedly casting dice and counting the frequencies of outcomes).  
+    This notion of *risk* is typically contrasted with the much wider
+    notion of *uncertainty* in which options or probabilities are
+    unknown or cannot be quantified. (See Gigerenzer and Gaissmaier,
+    2011, or Neth and Gigerenzer, 2015, on this conceptual distinction
+    and corresponding decision strategies.)
 
-[3] See Gigerenzer (2002, 2014), Gigerenzer and Hoffrage, U. (1995),
-Gigerenzer et al. (2007), and Hoffrage et al. (2015) for scientific
-background information and similar problems. See Sedlmeier and
-Gigerenzer (2001) and Kurzenhäuser and Hoffrage (2002) for related
-training programs (with remarkable results), and Micallef et al. (2012)
-and Khan et al. (2015) for (rather sceptical and somewhat sobering)
-studies on the potential benefits of static representations for solving
-Bayesian problems.
+[^3]: See Gigerenzer (2002, 2014), Gigerenzer and Hoffrage, U. (1995),
+    Gigerenzer et al. (2007), and Hoffrage et al. (2015) for scientific
+    background information and similar problems. See Sedlmeier and
+    Gigerenzer (2001) and Kurzenhäuser and Hoffrage (2002) for related
+    training programs (with remarkable results), and Micallef et
+    al. (2012) and Khan et al. (2015) for (rather sceptical and somewhat
+    sobering) studies on the potential benefits of static
+    representations for solving Bayesian problems.
 
-[4] See Gigerenzer and Hoffrage (1995) and Hoffrage et al. (2000, 2002)
-on the concept of *natural frequencies*.
+[^4]: See Gigerenzer and Hoffrage (1995) and Hoffrage et al. (2000,
+    2002) on the concept of *natural frequencies*.
