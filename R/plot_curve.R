@@ -1,5 +1,5 @@
 ## plot_curve.R | riskyr
-## 2022 09 08
+## 2025 10 11
 ## plot_curve: Plots different probabilities
 ## (e.g., PPV, NPV, ppod, acc) as a function
 ## of prevalence (for given sens and spec).
@@ -37,25 +37,7 @@
 #' If \code{prev = NA}, the curves in \code{what}
 #' are plotted without points (i.e., \code{show_points = FALSE}).
 #'
-#' @param sens  The decision's sensitivity \code{\link{sens}}
-#' (i.e., the conditional probability of a positive decision
-#' provided that the condition is \code{TRUE}).
-#' \code{sens} is optional when its complement \code{mirt} is provided.
-#'
-#' @param mirt  The decision's miss rate \code{\link{mirt}}
-#' (i.e., the conditional probability of a negative decision
-#' provided that the condition is \code{TRUE}).
-#' \code{mirt} is optional when its complement \code{sens} is provided.
-#'
-#' @param spec  The decision's specificity \code{\link{spec}}
-#' (i.e., the conditional probability
-#' of a negative decision provided that the condition is \code{FALSE}).
-#' \code{spec} is optional when its complement \code{fart} is provided.
-#'
-#' @param fart  The decision's false alarm rate \code{\link{fart}}
-#' (i.e., the conditional probability
-#' of a positive decision provided that the condition is \code{FALSE}).
-#' \code{fart} is optional when its complement \code{spec} is provided.
+#' @inheritParams comp_prob_prob
 #'
 #' @param what  Vector of character codes that specify the
 #' selection of curves to be plotted. Currently available
@@ -99,6 +81,11 @@
 #' @param prev_range Range (minimum and maximum) of \code{\link{prev}} values
 #' on x-axis (i.e., values in \code{c(0, 1)} range).
 #' Default: \code{prev_range = c(0, 1)}.
+#'
+#' @param aux_line  Boolean value for showing diagonal auxiliary lines
+#' (i.e., baselines) for the \code{"PPV"} and \code{"NPV"} curves,
+#' to ease their comparison with corresponding baselines.
+#' Default: \code{aux_line = TRUE}.
 #'
 #' @param lbl_txt  Labels and text elements.
 #' Default: \code{lbl_txt = \link{txt}}.
@@ -218,6 +205,7 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
                        show_points = TRUE,    # show points at current prev?
                        log_scale = FALSE,     # x-axis on log scale?
                        prev_range = c(0, 1),  # Min and max prev values on x-axis (in c(0, 1)). Default: prev_range = c(0, 1).
+                       aux_line = TRUE,       # plot diagonal auxiliary lines / baselines (for PPV and NPV curves)?
 
                        # Text and color:
                        lbl_txt = txt,      # labels and text elements
@@ -336,7 +324,7 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
   fx_x_shift <- .025
   fx_y_shift <- .035
 
-  lang_de <- FALSE # TRUE # use German language labels?
+  lang_de  <- FALSE  # TRUE # use German language labels?
 
 
   ## (2) Define and interpret prev_range: ------
@@ -582,6 +570,39 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
   }
 
 
+  ## (+) Plot diagonal auxiliary lines / baselines: ------
+
+  if (aux_line){ # plot diagonals as auxiliary lines / baselines:
+
+    if ("ppv" %in% what){ # 1st diagonal:
+
+      col_aux <- col_pal["ppv"]  # use default color for PPV
+
+      segments(x0 = 0, y0 = 0,
+               x1 = 1, y1 = 1,
+               col = col_aux,
+               lty = 1, lwd = 1/2)
+
+    }
+
+
+    if ("npv" %in% what){ # 2nd diagonal:
+
+      col_aux <- col_pal["npv"]  # use default color for NPV
+
+      segments(x0 = 0, y0 = 1,
+               x1 = 1, y1 = 0,
+               col = col_aux,
+               lty = 1, lwd = 1/2)
+
+    }
+
+  } # if (aux_line...).
+
+  # +++ here now +++
+
+
+
   ## (4) Plot elements of what: ----------
 
   ## (a) prev: ----------
@@ -598,7 +619,7 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
         pos_prev <- which(what == "prev")  # find position of "prev" in what
         col_prev <- what_col[pos_prev]     # use color specified for prev
       } else {
-        col_prev <- grey(.50, alpha = .99) # use default color for prev
+        col_prev <- grey(.50, alpha = .99) # default color for prev
       }
 
       ## legend:
@@ -1294,13 +1315,7 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
 
   # Combine title + subtitle: ----
 
-  if ( (main != "") & (sub == "") ){ # only main title:
-    cur_title_lbl <- main
-  } else if ( (main == "") & (sub != "") ){ # only subtitle:
-    cur_title_lbl <- sub
-  } else { # combine both:
-    cur_title_lbl <- paste0(main, ":\n", sub)  # add ":" and line break
-  }
+  cur_title_lbl <- make_title_sub(main, sub)  # combine main title and subtitle
 
 
   # Plot title: ----
@@ -1478,6 +1493,9 @@ plot_curve <- function(prev = num$prev,  # probabilities (3 essential, 2 optiona
 
 
 ## (*) Done: ----------
+
+# Added diagonal segments as auxiliary lines to compare curves with their baseline
+# (controlled by the aux_line argument)
 
 # Added prev_range argument (to allow zooming into prevalence ranges). [2019 01 25]
 

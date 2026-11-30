@@ -18,7 +18,7 @@ comp_freq_prob(
 }
 \arguments{
 \item{prev}{The condition's prevalence \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
 \item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
@@ -30,14 +30,14 @@ provided that the condition is \code{TRUE}).
 provided that the condition is \code{TRUE}).
 \code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
 \code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
 \code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{tol}{A numeric tolerance value for \code{\link{is_complement}}.
@@ -205,16 +205,16 @@ comp_freq_prob(prev = 1, sens = 8, spec = 1,  100)  # NAs + warning (sens & spec
 \code{\link{comp_complete_prob_set}} completes valid sets of probabilities;
 \code{\link{comp_min_N}} computes a suitable population size \code{\link{N}} (if missing).
 
-Other functions computing frequencies: 
-\code{\link{comp_freq}()},
-\code{\link{comp_freq_freq}()},
-\code{\link{comp_min_N}()},
-\code{\link{comp_prob_prob}()}
+Other functions computing frequencies:
+\code{\link[=comp_freq]{comp_freq()}},
+\code{\link[=comp_freq_freq]{comp_freq_freq()}},
+\code{\link[=comp_min_N]{comp_min_N()}},
+\code{\link[=comp_prob_prob]{comp_prob_prob()}}
 
-Other format conversion functions: 
-\code{\link{comp_freq_freq}()},
-\code{\link{comp_prob_freq}()},
-\code{\link{comp_prob_prob}()}
+Other format conversion functions:
+\code{\link[=comp_freq_freq]{comp_freq_freq()}},
+\code{\link[=comp_prob_freq]{comp_prob_freq()}},
+\code{\link[=comp_prob_prob]{comp_prob_prob()}}
 }
 \concept{format conversion functions}
 \concept{functions computing frequencies}

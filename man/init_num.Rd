@@ -13,22 +13,22 @@ init_num(
 )
 }
 \arguments{
-\item{prev}{The condition's prevalence value \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+\item{prev}{The condition's prevalence \code{\link{prev}}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
-\item{sens}{The decision's sensitivity value \code{\link{sens}}
+\item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
 provided that the condition is \code{TRUE}).}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
-\code{spec} is optional when is complement \code{\link{fart}} is provided.}
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
+\code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
-\code{fart} is optional when its complement \code{\link{spec}} is provided.}
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
+\code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{N}{The population size \code{\link{N}}.}
 }
@@ -83,9 +83,9 @@ init_num(1, 1, .52, .50, 100)   # => NAs + warning (complements beyond range)
 \code{\link{is_extreme_prob_set}} verifies sets of extreme probabilities;
 \code{\link{comp_min_N}} computes a suitable minimum population size \code{\link{N}}.
 
-Other functions initializing scenario information: 
-\code{\link{init_pal}()},
-\code{\link{init_txt}()},
-\code{\link{riskyr}()}
+Other functions initializing scenario information:
+\code{\link[=init_pal]{init_pal()}},
+\code{\link[=init_txt]{init_txt()}},
+\code{\link[=riskyr]{riskyr()}}
 }
 \concept{functions initializing scenario information}

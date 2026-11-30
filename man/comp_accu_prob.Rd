@@ -16,7 +16,7 @@ comp_accu_prob(
 }
 \arguments{
 \item{prev}{The condition's prevalence \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
 \item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
@@ -28,14 +28,14 @@ provided that the condition is \code{TRUE}).
 provided that the condition is \code{TRUE}).
 \code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
 \code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
 \code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{tol}{A numeric tolerance value for \code{\link{is_complement}}.
@@ -152,16 +152,16 @@ comp_accu_prob(prev = .2, sens = .5, spec = .5)  # medium accuracy, but cr > hi.
 # Extreme cases:
 comp_accu_prob(prev = NaN, sens = NaN, spec = NaN)  # returns list of NA values
 comp_accu_prob(prev = 0, sens = NaN, spec = 1)      # returns list of NA values
-comp_accu_prob(prev = 0, sens = 0, spec = 1)     # perfect acc = 1, but f1s is NaN
-comp_accu_prob(prev = .5, sens = .5, spec = .5)  # random performance
-comp_accu_prob(prev = .5, sens = 1,  spec = 1)   # perfect accuracy
-comp_accu_prob(prev = .5, sens = 0,  spec = 0)   # zero accuracy, but f1s is NaN
-comp_accu_prob(prev = 1,  sens = 1,  spec = 0)   # perfect, but see wacc (0.5) and mcc (0)
+comp_accu_prob(prev = 0, sens = 0, spec = 1)        # perfect acc = 1, but f1s is NaN
+comp_accu_prob(prev = .5, sens = .5, spec = .5)     # random performance
+comp_accu_prob(prev = .5, sens = 1,  spec = 1)      # perfect accuracy
+comp_accu_prob(prev = .5, sens = 0,  spec = 0)      # zero accuracy, but f1s is NaN
+comp_accu_prob(prev = 1,  sens = 1,  spec = 0)      # perfect, but see wacc (0.5) and mcc (0)
 
 # Effects of w:
-comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 1/2)  # equal weights to sens and spec
-comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 2/3)  # more weight on sens: wacc up
-comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 1/3)  # more weight on spec: wacc down
+comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 1/2)  # equal weights: wacc == acc
+comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 2/3)  # more weight on sens => wacc up
+comp_accu_prob(prev = .5, sens = .6, spec = .4, w = 1/3)  # more weight on spec => wacc down
 
 # Contrasting comp_accu_freq and comp_accu_prob:
 # (a) comp_accu_freq (based on rounded frequencies):
@@ -195,32 +195,32 @@ for additional information.
 \code{\link{pal}} for current color settings;
 \code{\link{popu}} for a table of the current population.
 
-Other metrics: 
+Other metrics:
 \code{\link{acc}},
 \code{\link{accu}},
-\code{\link{comp_acc}()},
-\code{\link{comp_accu_freq}()},
-\code{\link{comp_err}()},
+\code{\link[=comp_acc]{comp_acc()}},
+\code{\link[=comp_accu_freq]{comp_accu_freq()}},
+\code{\link[=comp_err]{comp_err()}},
 \code{\link{err}}
 
-Other functions computing probabilities: 
-\code{\link{comp_FDR}()},
-\code{\link{comp_FOR}()},
-\code{\link{comp_NPV}()},
-\code{\link{comp_PPV}()},
-\code{\link{comp_acc}()},
-\code{\link{comp_accu_freq}()},
-\code{\link{comp_comp_pair}()},
-\code{\link{comp_complement}()},
-\code{\link{comp_complete_prob_set}()},
-\code{\link{comp_err}()},
-\code{\link{comp_fart}()},
-\code{\link{comp_mirt}()},
-\code{\link{comp_ppod}()},
-\code{\link{comp_prob}()},
-\code{\link{comp_prob_freq}()},
-\code{\link{comp_sens}()},
-\code{\link{comp_spec}()}
+Other functions computing probabilities:
+\code{\link[=comp_FDR]{comp_FDR()}},
+\code{\link[=comp_FOR]{comp_FOR()}},
+\code{\link[=comp_NPV]{comp_NPV()}},
+\code{\link[=comp_PPV]{comp_PPV()}},
+\code{\link[=comp_acc]{comp_acc()}},
+\code{\link[=comp_accu_freq]{comp_accu_freq()}},
+\code{\link[=comp_comp_pair]{comp_comp_pair()}},
+\code{\link[=comp_complement]{comp_complement()}},
+\code{\link[=comp_complete_prob_set]{comp_complete_prob_set()}},
+\code{\link[=comp_err]{comp_err()}},
+\code{\link[=comp_fart]{comp_fart()}},
+\code{\link[=comp_mirt]{comp_mirt()}},
+\code{\link[=comp_ppod]{comp_ppod()}},
+\code{\link[=comp_prob]{comp_prob()}},
+\code{\link[=comp_prob_freq]{comp_prob_freq()}},
+\code{\link[=comp_sens]{comp_sens()}},
+\code{\link[=comp_spec]{comp_spec()}}
 }
 \concept{functions computing probabilities}
 \concept{metrics}

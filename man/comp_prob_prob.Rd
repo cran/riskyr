@@ -14,28 +14,28 @@ comp_prob_prob(
 )
 }
 \arguments{
-\item{prev}{The condition's prevalence value \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+\item{prev}{The condition's prevalence \code{\link{prev}}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
-\item{sens}{The decision's sensitivity value \code{\link{sens}}
+\item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
 provided that the condition is \code{TRUE}).
-\code{sens} is optional when its complement \code{\link{mirt}} is provided.}
+\code{sens} is optional when its complement \code{mirt} is provided.}
 
-\item{mirt}{The decision's miss rate value \code{\link{mirt}}
+\item{mirt}{The decision's miss rate \code{\link{mirt}}
 (i.e., the conditional probability of a negative decision
 provided that the condition is \code{TRUE}).
-\code{mirt} is optional when its complement \code{\link{sens}} is provided.}
+\code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
-\code{spec} is optional when its complement \code{\link{fart}} is provided.}
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
+\code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
-\code{fart} is optional when its complement \code{\link{spec}} is provided.}
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
+\code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{tol}{A numeric tolerance value for \code{\link{is_complement}}.
 Default: \code{tol = .01}.}
@@ -146,16 +146,16 @@ comp_prob_prob(1,  1, 1,  1)  # only warning: is_complement not in tolerated ran
 \code{\link{comp_complete_prob_set}} completes valid sets of probabilities;
 \code{\link{comp_min_N}} computes a suitable population size \code{\link{N}} (if missing).
 
-Other functions computing frequencies: 
-\code{\link{comp_freq}()},
-\code{\link{comp_freq_freq}()},
-\code{\link{comp_freq_prob}()},
-\code{\link{comp_min_N}()}
+Other functions computing frequencies:
+\code{\link[=comp_freq]{comp_freq()}},
+\code{\link[=comp_freq_freq]{comp_freq_freq()}},
+\code{\link[=comp_freq_prob]{comp_freq_prob()}},
+\code{\link[=comp_min_N]{comp_min_N()}}
 
-Other format conversion functions: 
-\code{\link{comp_freq_freq}()},
-\code{\link{comp_freq_prob}()},
-\code{\link{comp_prob_freq}()}
+Other format conversion functions:
+\code{\link[=comp_freq_freq]{comp_freq_freq()}},
+\code{\link[=comp_freq_prob]{comp_freq_prob()}},
+\code{\link[=comp_prob_freq]{comp_prob_freq()}}
 }
 \concept{format conversion functions}
 \concept{functions computing frequencies}

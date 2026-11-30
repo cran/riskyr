@@ -14,28 +14,28 @@ comp_prob(
 )
 }
 \arguments{
-\item{prev}{The condition's prevalence value \code{\link{prev}}
-(i.e., the probability of the condition being \code{TRUE}).}
+\item{prev}{The condition's prevalence \code{\link{prev}}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
-\item{sens}{The decision's sensitivity value \code{\link{sens}}
+\item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
 provided that the condition is \code{TRUE}).
-\code{sens} is optional when its complement \code{\link{mirt}} is provided.}
+\code{sens} is optional when its complement \code{mirt} is provided.}
 
-\item{mirt}{The decision's miss rate value \code{\link{mirt}}
+\item{mirt}{The decision's miss rate \code{\link{mirt}}
 (i.e., the conditional probability of a negative decision
 provided that the condition is \code{TRUE}).
-\code{mirt} is optional when its complement \code{\link{sens}} is provided.}
+\code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
-\code{spec} is optional when its complement \code{\link{fart}} is provided.}
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
+\code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
-\code{fart} is optional when its complement \code{\link{spec}} is provided.}
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
+\code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{tol}{A numeric tolerance value for \code{\link{is_complement}}.
 Default: \code{tol = .01}.}
@@ -252,23 +252,23 @@ comp_prob(1,  1, 1,  1)  # => only warning: is_complement not in tolerated range
 \code{\link{comp_prob_freq}} computes current probability information from (4 essential) frequencies;
 \code{\link{comp_prob_prob}} computes current probability information from (3 essential) probabilities.
 
-Other functions computing probabilities: 
-\code{\link{comp_FDR}()},
-\code{\link{comp_FOR}()},
-\code{\link{comp_NPV}()},
-\code{\link{comp_PPV}()},
-\code{\link{comp_acc}()},
-\code{\link{comp_accu_freq}()},
-\code{\link{comp_accu_prob}()},
-\code{\link{comp_comp_pair}()},
-\code{\link{comp_complement}()},
-\code{\link{comp_complete_prob_set}()},
-\code{\link{comp_err}()},
-\code{\link{comp_fart}()},
-\code{\link{comp_mirt}()},
-\code{\link{comp_ppod}()},
-\code{\link{comp_prob_freq}()},
-\code{\link{comp_sens}()},
-\code{\link{comp_spec}()}
+Other functions computing probabilities:
+\code{\link[=comp_FDR]{comp_FDR()}},
+\code{\link[=comp_FOR]{comp_FOR()}},
+\code{\link[=comp_NPV]{comp_NPV()}},
+\code{\link[=comp_PPV]{comp_PPV()}},
+\code{\link[=comp_acc]{comp_acc()}},
+\code{\link[=comp_accu_freq]{comp_accu_freq()}},
+\code{\link[=comp_accu_prob]{comp_accu_prob()}},
+\code{\link[=comp_comp_pair]{comp_comp_pair()}},
+\code{\link[=comp_complement]{comp_complement()}},
+\code{\link[=comp_complete_prob_set]{comp_complete_prob_set()}},
+\code{\link[=comp_err]{comp_err()}},
+\code{\link[=comp_fart]{comp_fart()}},
+\code{\link[=comp_mirt]{comp_mirt()}},
+\code{\link[=comp_ppod]{comp_ppod()}},
+\code{\link[=comp_prob_freq]{comp_prob_freq()}},
+\code{\link[=comp_sens]{comp_sens()}},
+\code{\link[=comp_spec]{comp_spec()}}
 }
 \concept{functions computing probabilities}

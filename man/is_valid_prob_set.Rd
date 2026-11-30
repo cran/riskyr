@@ -8,7 +8,7 @@ is_valid_prob_set(prev, sens = NA, mirt = NA, spec = NA, fart = NA, tol = 0.01)
 }
 \arguments{
 \item{prev}{The condition's prevalence \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
 \item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
@@ -20,14 +20,14 @@ provided that the condition is \code{TRUE}).
 provided that the condition is \code{TRUE}).
 \code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
 \code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
 \code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{tol}{A numeric tolerance value used by \code{\link{is_complement}}.}
@@ -107,16 +107,17 @@ is_valid_prob_set(1, 1, 0, 1, 1)      # => FALSE + warning (beyond complement ra
 \code{\link{as_pc}} displays a probability as a percentage;
 \code{\link{as_pb}} displays a percentage as probability.
 
-Other verification functions: 
-\code{\link{is_complement}()},
-\code{\link{is_extreme_prob_set}()},
-\code{\link{is_freq}()},
-\code{\link{is_integer}()},
-\code{\link{is_matrix}()},
-\code{\link{is_perc}()},
-\code{\link{is_prob}()},
-\code{\link{is_suff_prob_set}()},
-\code{\link{is_valid_prob_pair}()},
-\code{\link{is_valid_prob_triple}()}
+Other verification functions:
+\code{\link[=is_complement]{is_complement()}},
+\code{\link[=is_extreme_prob_set]{is_extreme_prob_set()}},
+\code{\link[=is_freq]{is_freq()}},
+\code{\link[=is_integer]{is_integer()}},
+\code{\link[=is_matrix]{is_matrix()}},
+\code{\link[=is_perc]{is_perc()}},
+\code{\link[=is_prob]{is_prob()}},
+\code{\link[=is_suff_prob_set]{is_suff_prob_set()}},
+\code{\link[=is_valid_freq_set]{is_valid_freq_set()}},
+\code{\link[=is_valid_prob_pair]{is_valid_prob_pair()}},
+\code{\link[=is_valid_prob_triple]{is_valid_prob_triple()}}
 }
 \concept{verification functions}

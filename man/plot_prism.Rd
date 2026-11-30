@@ -36,7 +36,7 @@ plot_prism(
 }
 \arguments{
 \item{prev}{The condition's prevalence \code{\link{prev}}
-(i.e., the probability of condition being \code{TRUE}).}
+(i.e., the probability of condition being \code{TRUE}, aka. \emph{prior}).}
 
 \item{sens}{The decision's sensitivity \code{\link{sens}}
 (i.e., the conditional probability of a positive decision
@@ -48,14 +48,14 @@ provided that the condition is \code{TRUE}).
 provided that the condition is \code{TRUE}).
 \code{mirt} is optional when its complement \code{sens} is provided.}
 
-\item{spec}{The decision's specificity value \code{\link{spec}}
-(i.e., the conditional probability
-of a negative decision provided that the condition is \code{FALSE}).
+\item{spec}{The decision's specificity \code{\link{spec}}
+(i.e., the conditional probability of a negative decision
+provided that the condition is \code{FALSE}).
 \code{spec} is optional when its complement \code{fart} is provided.}
 
 \item{fart}{The decision's false alarm rate \code{\link{fart}}
-(i.e., the conditional probability
-of a positive decision provided that the condition is \code{FALSE}).
+(i.e., the conditional probability of a positive decision
+provided that the condition is \code{FALSE}).
 \code{fart} is optional when its complement \code{spec} is provided.}
 
 \item{N}{The number of individuals in the population.
@@ -363,17 +363,17 @@ plot_prism(area = "sq", f_lbl = "namnum", p_lbl = "mix", f_lwd = .5, col_pal = p
 \code{\link{pal}} contains current color settings;
 \code{\link{txt}} contains current text settings.
 
-Other visualization functions: 
-\code{\link{plot.riskyr}()},
-\code{\link{plot_area}()},
-\code{\link{plot_bar}()},
-\code{\link{plot_crisk}()},
-\code{\link{plot_curve}()},
-\code{\link{plot_fnet}()},
-\code{\link{plot_icons}()},
-\code{\link{plot_mosaic}()},
-\code{\link{plot_plane}()},
-\code{\link{plot_tab}()},
-\code{\link{plot_tree}()}
+Other visualization functions:
+\code{\link[=plot.riskyr]{plot.riskyr()}},
+\code{\link[=plot_area]{plot_area()}},
+\code{\link[=plot_bar]{plot_bar()}},
+\code{\link[=plot_crisk]{plot_crisk()}},
+\code{\link[=plot_curve]{plot_curve()}},
+\code{\link[=plot_fnet]{plot_fnet()}},
+\code{\link[=plot_icons]{plot_icons()}},
+\code{\link[=plot_mosaic]{plot_mosaic()}},
+\code{\link[=plot_plane]{plot_plane()}},
+\code{\link[=plot_tab]{plot_tab()}},
+\code{\link[=plot_tree]{plot_tree()}}
 }
 \concept{visualization functions}

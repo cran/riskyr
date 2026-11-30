@@ -27,28 +27,7 @@
 #' by removing the dependency on the R packages \code{vcd} and \code{grid}
 #' and providing many additional options.
 #'
-#' @param prev The condition's prevalence \code{\link{prev}}
-#' (i.e., the probability of condition being \code{TRUE}).
-#'
-#' @param sens The decision's sensitivity \code{\link{sens}}
-#' (i.e., the conditional probability of a positive decision
-#' provided that the condition is \code{TRUE}).
-#' \code{sens} is optional when its complement \code{mirt} is provided.
-#'
-#' @param mirt The decision's miss rate \code{\link{mirt}}
-#' (i.e., the conditional probability of a negative decision
-#' provided that the condition is \code{TRUE}).
-#' \code{mirt} is optional when its complement \code{sens} is provided.
-#'
-#' @param spec The decision's specificity value \code{\link{spec}}
-#' (i.e., the conditional probability
-#' of a negative decision provided that the condition is \code{FALSE}).
-#' \code{spec} is optional when its complement \code{fart} is provided.
-#'
-#' @param fart The decision's false alarm rate \code{\link{fart}}
-#' (i.e., the conditional probability
-#' of a positive decision provided that the condition is \code{FALSE}).
-#' \code{fart} is optional when its complement \code{spec} is provided.
+#' @inheritParams comp_prob_prob
 #'
 #' @param N The number of individuals in the population.
 #' A suitable value of \code{\link{N}} is computed, if not provided.
@@ -356,13 +335,13 @@ plot_area <- function(prev = num$prev,    # probabilities
                       brd_dis = .06,      # distance of prob links from border. (Adjust to avoid overlapping labels).
 
                       ## Text and color:
-                      lbl_txt = txt,      # labels and text elements
+                      lbl_txt = txt,        # labels and text elements
                       main = txt$scen_lbl,  # main title
                       sub = "type",         # subtitle ("type" shows generic plot type info)
                       title_lbl = NULL,     # DEPRECATED plot title, replaced by main
-                      cex_lbl = .90,      # size of freq & text labels
-                      cex_p_lbl = NA,     # size of prob labels (set to cex_lbl - .05 by default)
-                      col_pal = pal,      # color palette
+                      cex_lbl = .90,        # size of freq & text labels
+                      cex_p_lbl = NA,       # size of prob labels (set to cex_lbl - .05 by default)
+                      col_pal = pal,        # color palette
 
                       ## Generic options:
                       mar_notes = FALSE,  # show margin notes?
@@ -1973,13 +1952,7 @@ plot_area <- function(prev = num$prev,    # probabilities
 
   # Combine title + subtitle: ----
 
-  if ( (main != "") & (sub == "") ){ # only main title:
-    cur_title_lbl <- main
-  } else if ( (main == "") & (sub != "") ){ # only subtitle:
-    cur_title_lbl <- sub
-  } else { # combine both:
-    cur_title_lbl <- paste0(main, ":\n", sub)  # add ":" and line break
-  }
+  cur_title_lbl <- make_title_sub(main, sub)  # combine main title and subtitle
 
 
   # Plot title: ----
@@ -2027,12 +2000,12 @@ plot_area <- function(prev = num$prev,    # probabilities
 # # Customizing text and color:
 # plot_area(prev = .2, sens = 4/5, spec = 3/5, N = 10,
 #           by = "cddc", p_split = "v", scale = "p",
-#           title_lbl = "Custom text and color:",
+#           main = "Custom text and color:",
 #           lbl_txt = txt_org, f_lbl = "namnum", f_lbl_sep = ":\n",
 #           f_lwd = 2, col_pal = pal_rgb)  # custom color
 # plot_area(prev = .4, sens = 6/7, spec = 4/7, N = 5,
 #           by = "cdac", p_split = "h", scale = "p",
-#           title_lbl = "Custom text and color:",
+#           main = "Custom text and color:",
 #           lbl_txt = txt_org, f_lbl = "namnum", f_lbl_sep = ":\n",  # custom text
 #           f_lwd = 1, col_pal = pal_kn)  # custom color
 #

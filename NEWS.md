@@ -1,24 +1,68 @@
 
-# riskyr 0.5.0
+# riskyr 0.6.0
 
-<img src = "./inst/pix/logo.png" alt = "riskyr cube logo" align = "right" width = "180" style = "width: 180px; float: right; border:20;"/>
+<!-- riskyr cube logo: --> 
+<img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
+
+**riskyr 0.6.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2026-11-30. 
+This version adds some functionality, but mostly improves robustness and reduces redundancy. 
+
+<!-- This is the development version of **riskyr** available at <https://github.com/hneth/riskyr/>. [2026-11-30] --> 
+
+Changes since last release:  
+
+<!-- Minor: --> 
+
+## Minor changes
+
+- Add `aux_line` argument to `plot_curve()` for showing diagonal auxiliary lines (for comparing PPV and NPV curves to corresponding baselines).
+
+- Add `is_valid_freq_set()` for verifying a set of 4 essential frequencies (`hi`, `mi`, `fa`, `cr`) --- a frequency analog to `is_valid_prob_set()` --- that (by default) also accepts exact (non-integer) frequencies.
+
+- Add input validation to functions computing frequencies and probabilities:  
+    - Functions computing metrics from frequencies (e.g., `comp_prob_freq()`) now verify their `hi`, `mi`, `fa`, and `cr` inputs;  
+    - Functions computing metrics from probabilities (e.g., `comp_acc()`) now verify their `prev`, `sens`, and `spec` inputs;  
+    - Invalid or incomplete input sets now yield `NA` (with a warning) instead of silently computing invalid values.
+
+
+<!-- Micro/details: --> 
+
+## Details
+
+- Reduce redundancy:  
+    - Consolidate input-verification logic into internal helpers; 
+    - Use `@inheritParams` to remove duplicated documentation of shared probability (`prev`, `sens`, `spec`, `mirt`, `fart`) and frequency (`hi`, `mi`, `fa`, `cr`) parameters;    
+    - Add an internal helper for combining plot titles and subtitles (used by all plot functions).  
+ 
+<!-- next: --> 
+
+- Maintenance:  
+    - Add a test suite for verifying core functionality (based on **testthat**);  
+    - Add doi [10.32614/CRAN.package.riskyr](https://doi.org/10.32614/CRAN.package.riskyr) to citation;  
+    - Update documentation and `README`.   
+    
+
+<!-- Development version: --> 
+
+The current development version of **riskyr** is available at <https://github.com/hneth/riskyr/>.
+
+
+<!-- Previous version: --> 
+
+---------- 
+
+# riskyr 0.5.0
 
 **riskyr 0.5.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2025-09-15. 
 This version fixes minor issues for CRAN compatibility. 
 
 Changes since last release:  
 
-<!-- Major: --> 
-
-<!-- Minor: --> 
-
 <!-- Micro/details: --> 
 
 ## Details
 
-- Remove experimental code 
-
-- Package maintenance:
+- Maintenance:
     - Add GitHub actions (R-CMD-check and Rhub workflows)
     - Update `README` and online documentation   
 
@@ -29,12 +73,6 @@ Changes since last release:
 - Use hexagon version of logo
 
 
-
-
-<!-- Development version: --> 
-
-The current development version of **riskyr** is available at <https://github.com/hneth/riskyr/>. 
-
 <!-- Previous version: --> 
 
 ---------- 
@@ -42,7 +80,7 @@ The current development version of **riskyr** is available at <https://github.co
 
 # riskyr 0.4.0
 
-**riskyr 0.4.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on August 15, 2022. 
+**riskyr 0.4.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2022-08-15. 
 
 Changes since last release:  
 
@@ -106,7 +144,7 @@ Changes since last release:
 
 # riskyr 0.3.0
 
-**riskyr 0.3.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on March\ 23, 2021. 
+**riskyr 0.3.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2021-03-23.  
 
 Changes since last release:
 
@@ -188,7 +226,7 @@ Use the new `p_lwd` and `p_scale` arguments to allow scaling the widths of proba
 
 # riskyr 0.2.0
 
-**riskyr 0.2.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on January 03, 2019.
+**riskyr 0.2.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2019-01-03. 
 
 Changes since last release:  
 
@@ -298,6 +336,7 @@ Compute exact accuracy values (not approximations, when using `comp_accu_freq` o
 
 - `.onAttach`: Cast dice to display probabilistic (i.e., risk-related) start-up messages. 
 
+
 <!-- Previous version: --> 
 
 ---------- 
@@ -305,7 +344,7 @@ Compute exact accuracy values (not approximations, when using `comp_accu_freq` o
 
 # riskyr 0.1.0
 
-**riskyr 0.1.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on February 19, 2018. 
+**riskyr 0.1.0** was released [on CRAN](https://CRAN.R-project.org/package=riskyr) on 2018-02-19. 
 
 
 <!-- References: --> 
@@ -314,12 +353,17 @@ Compute exact accuracy values (not approximations, when using `comp_accu_freq` o
 
 ## References
 
+<!-- riskyr cube logo: --> 
+<img src = "https://raw.githubusercontent.com/hneth/riskyr/master/inst/pix/riskyr_cube.png" alt = "riskyr cube" align = "right" width = "160" style = "width: 160px; float: right; border:20;"/>
+
 To cite **riskyr** in derivations and publications please use:
 
-- Neth, H., Gaisbauer, F., Gradwohl, N., & Gaissmaier, W. (2025). 
-riskyr: Rendering Risk Literacy more Transparent.  
-  Social Psychology and Decision Sciences, University of Konstanz, Germany. Computer software (R package version 0.5.0, Sep 15, 2025). 
-  Retrieved from <https://CRAN.R-project.org/package=riskyr>.  
+- Neth, H., Gaisbauer, F., Gradwohl, N., & Gaissmaier, W. (2026).  
+  riskyr: Rendering Risk Literacy more Transparent.  
+  Social Psychology and Decision Sciences, University of Konstanz, Germany.  
+  Computer software (R package version 0.6.0, Nov 30, 2026).   
+  Retrieved from <https://CRAN.R-project.org/package=riskyr>.   
+  doi [10.32614/CRAN.package.riskyr](https://doi.org/10.32614/CRAN.package.riskyr)  
 
 
 <!-- Background article: -->
@@ -329,13 +373,13 @@ The following **article** provides details on the conceptual and theoretical bac
 - Neth, H., Gradwohl, N., Streeb, D., Keim, D.A., & Gaissmaier, W. (2021). 
 Perspectives on the 2x2 matrix: Solving semantically distinct problems based on a shared structure of binary contingencies.  
   _Frontiers in Psychology_, _11_, 567817. 
-  doi: [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817) 
+  doi [10.3389/fpsyg.2020.567817](https://doi.org/10.3389/fpsyg.2020.567817) 
 
 
 <!-- Footer: -->
 
 ---------- 
 
-[`NEWS.md` updated on 2025-09-15.]
+[`NEWS.md` updated on 2026-11-30.]
 
 <!-- eof -->
